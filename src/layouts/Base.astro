@@ -1,0 +1,33 @@
+---
+import '../styles/global.css';
+import { site } from '../config';
+const { title = site.title, description = site.description } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#10110f" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title === site.title ? title : `${title} — ${site.title}`}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <slot />
+    <script>
+      const root = document.documentElement;
+      let idleTimer: ReturnType<typeof setTimeout>;
+      window.addEventListener('scroll', () => {
+        root.classList.add('is-scrolling');
+        clearTimeout(idleTimer);
+        idleTimer = setTimeout(() => root.classList.remove('is-scrolling'), 900);
+      }, { passive: true });
+      document.addEventListener('pointermove', event => {
+        root.classList.toggle('scrollbar-hover', event.clientX >= root.clientWidth - 16);
+      }, { passive: true });
+      document.addEventListener('pointerleave', () => root.classList.remove('scrollbar-hover'));
+    </script>
+  </body>
+</html>

@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import Wordmark from '../components/Wordmark.astro';
+import { site } from '../config';
+const posts = Object.values(import.meta.glob('./posts/*.md', { eager: true }));
+posts.sort((a: any, b: any) => a.frontmatter.order - b.frontmatter.order);
+---
+<Base>
+  <div class="shell">
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="HCI for MR home"><Wordmark /></a>
+      <div class="authors" aria-label="Authors">{site.authors.join(', ')}</div>
+    </header>
+    <main id="main" class="home-grid">
+      <section class="journal" aria-labelledby="journal-heading">
+        <h1 id="journal-heading" class="sr-only">Coursework</h1>
+        <div class="index-toolbar">
+          <div class="filters" role="group" aria-label="Filter coursework">
+            <button type="button" data-filter="all" aria-pressed="true">All entries <span>{String(posts.length).padStart(2, '0')}</span></button>
+            <button type="button" data-filter="lab" aria-pressed="false">Labs</button>
+            <button type="button" data-filter="lecture" aria-pressed="false">Lecture homework</button>
+          </div>
+          <span class="entry-count" data-count aria-live="polite">{String(posts.length).padStart(2, '0')} entries</span>
+        </div>
+        <div class="post-list" aria-label="Coursework entries">
+          {posts.map((post: any) => <article class="post-entry" data-category={post.frontmatter.category}>
+            <div class="post-meta">{post.frontmatter.label}</div>
+            <h2><a href={post.url}>{post.frontmatter.title}</a></h2>
+            <p>{post.frontmatter.description}</p>
+          </article>)}
+        </div>
+      </section>
+      <aside class="art-column" aria-label="Journal illustration">
+        <img class="mobile-art" src="/images/vr-mobile.png" width="896" height="1200" alt="A hanging mobile with wireframe cubes, a feather, sound waves, bronze rings, and a seated figure." fetchpriority="high" />
+      </aside>
+    </main>
+  </div>
+</Base>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const entries = document.querySelectorAll<HTMLElement>('[data-category]');
+  const count = document.querySelector('[data-count]');
+  buttons.forEach(button => button.addEventListener('click', () => {
+    buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    let visible = 0;
+    entries.forEach(entry => {
+      entry.hidden = button.dataset.filter !== 'all' && entry.dataset.category !== button.dataset.filter;
+      if (!entry.hidden) visible++;
+    });
+    if (count) count.textContent = `${String(visible).padStart(2, '0')} entries`;
+  }));
+</script>

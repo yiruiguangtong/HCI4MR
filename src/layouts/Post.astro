@@ -1,0 +1,24 @@
+---
+import Base from './Base.astro';
+import { site } from '../config';
+const { frontmatter } = Astro.props;
+---
+<Base title={frontmatter.title} description={frontmatter.description}>
+  <div class="shell article-shell">
+    <header class="site-header post-header">
+      <a class="back-link" href="/">← Back to list</a>
+      <div class="authors">{site.authors.join(', ')}</div>
+    </header>
+    <main id="main" class="article-grid">
+      <aside class="article-sidebar">
+        <div class="article-label">{frontmatter.label}</div>
+        <div class="article-summary"><h1>{frontmatter.title}</h1><p>{frontmatter.description}</p></div>
+      </aside>
+      <article class="article-body" aria-label="Article content">
+        <blockquote class="lede">{frontmatter.lede}</blockquote>
+        {frontmatter.draftNote && <div class="draft-note"><span>WORK IN PROGRESS</span> {frontmatter.draftNote}</div>}
+        <div class="prose"><slot /></div>
+      </article>
+    </main>
+  </div>
+</Base>
