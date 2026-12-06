@@ -29,7 +29,7 @@ try {
   await page.goto(origin);
   assert.equal(await page.title(), 'HCI for MR');
   assert.equal(await page.locator('.post-entry').count(), 4);
-  assert.equal(await page.locator('.authors').textContent(), 'Xueqi YANG, Wenqi ZHU');
+  assert.equal(await page.locator('.authors').textContent(), 'Wenqi ZHU, Xueqi YANG');
   assert.equal((await page.locator('.wordmark').textContent()).trim(), 'HCI for MR', 'Title preserves reference capitalization');
   assert.equal(await page.locator('footer, .journal-intro, .art-caption, .read-link, .post-meta .meta-rule').count(), 0);
   assert.equal(await page.locator('[data-count]').textContent(), '04 entries');
@@ -94,7 +94,13 @@ try {
       assert.equal(await page.locator('h1').count(), 1, `Page title: ${url}`);
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `No horizontal overflow: ${url}, ${width}px`);
       if (url !== origin) {
-        assert.equal(await page.locator('.draft-note').count(), 1, 'Outline disclosure is present');
+        const isPerceptualVR = (await page.locator('h1').textContent()).trim() === 'Perceptual VR';
+        assert.equal(await page.locator('.draft-note').count(), isPerceptualVR ? 0 : 1, 'Only unfinished entries show the outline disclosure');
+        if (isPerceptualVR) {
+          assert(await page.locator('.prose').getByRole('heading', { name: 'References', exact: true }).count(), 'Uploaded article includes its references');
+          assert.equal(await page.locator('.prose a[href="https://doi.org/10.1073/pnas.2412116121"]').count(), 1);
+          assert.equal(await page.locator('.prose a[href="https://doi.org/10.1145/3721238.3730694"]').count(), 1);
+        }
         assert.equal(await page.locator('.back-link').getAttribute('href'), '/');
       }
     }

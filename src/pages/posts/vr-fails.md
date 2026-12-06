@@ -3,7 +3,7 @@ layout: ../../layouts/Post.astro
 order: 4
 category: lecture
 label: Lecture Homework 1
-title: 'VR Fails: A Safety Analysis'
+title: 'VR Fails'
 description: Looking at moments when virtual actions meet physical limits, and the design questions they leave behind.
 lede: A virtual experience still takes place in a physical room. What happens when those two spaces fall out of step?
 draftNote: Analysis framework only. Selected clips, timestamps, observations, and supported conclusions are still to be added.

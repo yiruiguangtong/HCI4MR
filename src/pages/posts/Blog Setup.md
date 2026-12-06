@@ -3,10 +3,9 @@ layout: ../../layouts/Post.astro
 order: 1
 category: lab
 label: Lab 1
-title: Building the Course Blog
-description: A home for our coursework, experiments, and reflections. Documenting the process of making this journal.
-lede: A place to think out loud, document the process, and make room for what comes next.
-draftNote: This entry is an outline. Process screenshots and personal reflections will be added after the lab.
+title: Blog Setup
+description: Astro · Markdown/MDX · CSS.
+draftNote: This entry is an outline. Process screenshots and personal reflections will be added later.
 ---
 
 ## A journal for the course

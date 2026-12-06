@@ -12,7 +12,11 @@ const { frontmatter } = Astro.props;
     <main id="main" class="article-grid">
       <aside class="article-sidebar">
         <div class="article-label">{frontmatter.label}</div>
-        <div class="article-summary"><h1>{frontmatter.title}</h1><p>{frontmatter.description}</p></div>
+        <div class="article-summary">
+          <h1>{frontmatter.title}</h1>
+          <p>{frontmatter.description}</p>
+          {frontmatter.sidebarNote && <p class="sidebar-note"><em>{frontmatter.sidebarNote}</em></p>}
+        </div>
       </aside>
       <article class="article-body" aria-label="Article content">
         <blockquote class="lede">{frontmatter.lede}</blockquote>
