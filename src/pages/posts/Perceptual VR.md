@@ -13,7 +13,7 @@ Eating is a multisensory experience that involves vision, hearing, taste, smell,
 ## 1. Miniaturized, Portable Gustation Interfaces for VR/AR/MR
 
 <figure class="post-figure">
-  <img src="/images/PerceptualVR/gustation_interface.jpg" width="1200" height="750" alt="A VR headset user licking a taste device, with diagrams of the feedback loop and taste generators">
+  <img src="../../images/PerceptualVR/gustation_interface.jpg" width="1200" height="750" alt="A VR headset user licking a taste device, with diagrams of the feedback loop and taste generators">
 </figure>
 
 ### Device and mechanism
@@ -43,11 +43,11 @@ This allows children to learn about different foods not only by seeing them but 
 
 <div class="post-figure-row">
   <figure class="post-figure">
-    <img src="/images/PerceptualVR/gustation_virtual_shopping.png" width="704" height="472" alt="A headset user browsing products on virtual shelves">
+    <img src="../../images/PerceptualVR/gustation_virtual_shopping.png" width="704" height="472" alt="A headset user browsing products on virtual shelves">
     <figcaption>Virtual shopping with the gustation interface.</figcaption>
   </figure>
   <figure class="post-figure">
-    <img src="/images/PerceptualVR/gustation_mr_education.png" width="1474" height="462" alt="A mother and children using virtual lollipops alongside a diagram of the five sensory channels">
+    <img src="../../images/PerceptualVR/gustation_mr_education.png" width="1474" height="462" alt="A mother and children using virtual lollipops alongside a diagram of the five sensory channels">
     <figcaption>Multisensory education in mixed reality.</figcaption>
   </figure>
 </div>
@@ -65,7 +65,7 @@ These results suggest that combining taste and smell can help users better recog
 ## 2. VirCHEW Reality
 
 <figure class="post-figure">
-  <img src="/images/PerceptualVR/virchew_eating_experience.jpeg" width="4000" height="2250" alt="A participant wearing the VirCHEW device and a VR headset while picking up virtual food">
+  <img src="../../images/PerceptualVR/virchew_eating_experience.jpeg" width="4000" height="2250" alt="A participant wearing the VirCHEW device and a VR headset while picking up virtual food">
 </figure>
 
 ### Device and mechanism
@@ -83,7 +83,7 @@ The system can simulate three main food texture properties:
 - Stickiness: The system creates negative air pressure inside the chambers, making it harder for users to open their mouths. This simulates the feeling of sticky food, such as toffee, sticking to the teeth.
 
 <figure class="post-figure">
-  <img src="/images/PerceptualVR/virchew_texture_mechanisms.png" width="1881" height="836" alt="Force and air pressure diagrams for hardness, cohesiveness, and stickiness">
+  <img src="../../images/PerceptualVR/virchew_texture_mechanisms.png" width="1881" height="836" alt="Force and air pressure diagrams for hardness, cohesiveness, and stickiness">
   <figcaption>How VirCHEW Reality simulates three food texture properties.</figcaption>
 </figure>
 
@@ -107,7 +107,7 @@ In this demo, users follow instructions in VR and chew each virtual food for fiv
 Users can change the hardness, cohesiveness, and stickiness of virtual food using three sliders. They can then experience different food textures without making real food samples. This could help food designers explore new food textures.
 
 <figure class="post-figure">
-  <img src="/images/PerceptualVR/virchew_applications.jpg" width="6432" height="1200" alt="Three VirCHEW Reality application scenes for social eating, healthcare, and food design">
+  <img src="../../images/PerceptualVR/virchew_applications.jpg" width="6432" height="1200" alt="Three VirCHEW Reality application scenes for social eating, healthcare, and food design">
   <figcaption>Three VirCHEW Reality applications: social eating, healthcare, and food design.</figcaption>
 </figure>
 

@@ -22,7 +22,19 @@ npm run build
 npm run preview
 ```
 
-The static output is in `dist/` and can be served by a static host. The site currently assumes deployment at the domain root.
+The static output is in `dist/`. Local development and preview use the `/HCI4MR/` base path, matching GitHub Pages.
+
+## Deploy to GitHub Pages
+
+The repository includes `.github/workflows/deploy.yml`, which builds the Astro site and publishes `dist/` whenever changes are pushed to `main`. You can also run it manually from the Actions tab.
+
+1. In the GitHub repository, open **Settings → Pages**.
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+3. Push these changes to `main`, then wait for **Deploy to GitHub Pages** in the Actions tab to finish.
+
+The website will be available at **https://yiruiguangtong.github.io/HCI4MR/**. GitHub Pages must use the Actions workflow to build the Astro source before publishing.
+
+The `site` and `base` settings in `astro.config.mjs` match this repository. Update both if the GitHub owner or repository name changes. Astro templates use `import.meta.env.BASE_URL` for public assets and home links. Article images use `../../images/…` relative to their `/posts/<entry>/` page URLs so they also work under the deployment base.
 
 ## Browser checks
 
@@ -34,8 +46,8 @@ Copy a Markdown file in `src/pages/posts/`. Keep its `layout` field, give it a u
 
 Put images under `public/images/`, then embed them with descriptive alt text:
 
-```md
-![Unity Hub showing the installed Editor version](/images/unity-hub.png)
+```html
+<img src="../../images/unity-hub.png" alt="Unity Hub showing the installed Editor version">
 ```
 
 Article metadata: `order`, `category`, `label`, `title`, `description`, `lede`, and `draftNote`. After replacing an outline with completed coursework, remove its draft note. Author names live in `src/config.ts`.

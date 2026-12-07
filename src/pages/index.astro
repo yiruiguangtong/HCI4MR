@@ -8,7 +8,7 @@ posts.sort((a: any, b: any) => a.frontmatter.order - b.frontmatter.order);
 <Base>
   <div class="shell">
     <header class="site-header">
-      <a class="brand" href="/" aria-label="HCI for MR home"><Wordmark /></a>
+      <a class="brand" href={import.meta.env.BASE_URL} aria-label="HCI for MR home"><Wordmark /></a>
       <div class="authors" aria-label="Authors">{site.authors.join(', ')}</div>
     </header>
     <main id="main" class="home-grid">
@@ -31,7 +31,7 @@ posts.sort((a: any, b: any) => a.frontmatter.order - b.frontmatter.order);
         </div>
       </section>
       <aside class="art-column" aria-label="Journal illustration">
-        <img class="mobile-art" src="/images/vr-mobile.png" width="896" height="1200" alt="A hanging mobile with wireframe cubes, a feather, sound waves, bronze rings, and a seated figure." fetchpriority="high" />
+        <img class="mobile-art" src={`${import.meta.env.BASE_URL}images/vr-mobile.png`} width="896" height="1200" alt="A hanging mobile with wireframe cubes, a feather, sound waves, bronze rings, and a seated figure." fetchpriority="high" />
       </aside>
     </main>
   </div>

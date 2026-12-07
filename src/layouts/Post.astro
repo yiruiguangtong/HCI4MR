@@ -6,7 +6,7 @@ const { frontmatter } = Astro.props;
 <Base title={frontmatter.title} description={frontmatter.description}>
   <div class="shell article-shell">
     <header class="site-header post-header">
-      <a class="back-link" href="/">← Back to list</a>
+      <a class="back-link" href={import.meta.env.BASE_URL}>← Back to list</a>
       <div class="authors">{site.authors.join(', ')}</div>
     </header>
     <main id="main" class="article-grid">
