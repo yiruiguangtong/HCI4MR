@@ -84,6 +84,17 @@ html::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 
 .prose code { font-size: .88em; }
 .prose :not(pre) > code { color: var(--gold); background: #20221b; padding: 2px 5px; }
 .prose img, .prose video { display: block; max-width: 100%; height: auto; margin: 25px 0; }
+.prose .post-figure, .prose .post-figure-row { margin: 25px 0; }
+.prose .post-figure img { margin: 0; }
+.prose .post-figure figcaption { margin-top: 8px; color: var(--muted); font-size: .85em; line-height: 1.4; }
+.prose .post-figure-row {
+  display: grid;
+  /* Match the images' aspect ratios (704 × 472 and 1474 × 462). */
+  grid-template-columns: minmax(0, 1.491525fr) minmax(0, 3.190476fr);
+  gap: 12px;
+}
+.prose .post-figure-row .post-figure { margin: 0; }
+.prose .post-figure-row img { width: 100%; }
 .prose iframe { max-width: 100%; }
 .prose table { width: 100%; border-collapse: collapse; font-size: 1rem; margin: 25px 0; }
 .prose th, .prose td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line); }

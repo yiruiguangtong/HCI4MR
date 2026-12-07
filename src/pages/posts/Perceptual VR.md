@@ -12,32 +12,45 @@ lede: 'Virtual Dining: From Taste to Texture'
 Eating is a multisensory experience that involves vision, hearing, taste, smell, and touch. However, most VR experiences focus on visual and auditory feedback, while other senses, especially taste and food texture, remain difficult to simulate. How can we taste food in VR without actually eating it? This blog post explores two studies that handle this question from different approaches: Miniaturized, Portable Gustation Interfaces for VR/AR/MR (2024), which offers taste and smell feedback, and VirCHEW Reality (2025), which simulates food textures by kinesthetic feedback.
 ## 1. Miniaturized, Portable Gustation Interfaces for VR/AR/MR
 
+<figure class="post-figure">
+  <img src="/images/PerceptualVR/gustation_interface.jpg" width="1200" height="750" alt="A VR headset user licking a taste device, with diagrams of the feedback loop and taste generators">
+</figure>
+
 ### Device and mechanism
 
 The authors developed three versions of a lollipop-shaped device with 2, 5, and 9 taste generators. The device with nine taste generators weighs only 15.2 g and offers nine different flavors: sugar, salt, citric acid, cherry, passion fruit, green tea, milk, durian, and grapefruit.
 
 The substances that produce these tastes are stored in food-grade agarose hydrogels. The device uses a method called iontophoresis, which uses an electric field to move these substances from inside the hydrogels to the surface. Users can experience different tastes simply by licking the device. The system can control how quickly and how much of each substance is released by changing the voltage and how long it is used. And each taste generator can be controlled separately.
 
-(Insert device schematic image here)
-
 Unlike traditional methods that use electricity to stimulate the tongue, this device uses electricity to release taste substances from the hydrogels without passing current directly through the user's tongue. This makes the device safer to use.
 
 To improve the virtual eating experience, the authors also developed a device that combines nine taste generators and seven smell generators, allowing users to experience both taste and smell at the same time.
-### Virtual eating experiences
 
-The authors provide two different experiences using the device.
+### VR Experience
+
+Users wear a VR headset and hold the lollipop-shaped device in their hands. When they interact with virtual food, the system activates the corresponding taste or smell generators. Users can experience different flavors by licking the device.
+The authors show two different VR/MR applications:
 
 #### Virtual Shopping (VR)
 
-Users can walk around a virtual shop and select different foods, such as passion fruit, green tea, and grapefruit. When a user selects a food, the system wirelessly activates the corresponding taste generator. And then users can taste the food by licking the lollipop-shaped device. This allows users to try different flavors while shopping in VR.
+Users can walk around a virtual shop and select different foods, such as passion fruit, green tea, and grapefruit. When users select a food, they can taste it through the device. This allows users to try different flavors before buying virtual products, making the shopping experience more realistic.
 
-(Insert Figure 5B here)
+#### Multisensory Education (MR)
 
-#### Multisensory Experience (MR)
+In this demo, a mother teaches her child about the tastes and smells of different foods. Users can see virtual lollipops and select different flavors through hand tracking. They can experience both the taste and smell of the selected food through the device.
 
-In another example, users can select different flavors through hand tracking and experience both their tastes and smells. Users can see the virtual lollipop through the headset while holding the real device in their hands. This experience combines all five senses: sight and hearing from the headset, taste and smell from the generators, and touch from holding the physical device.
+This allows children to learn about different foods not only by seeing them but also by tasting and smelling them.
 
-(Insert Figure 5C here)
+<div class="post-figure-row">
+  <figure class="post-figure">
+    <img src="/images/PerceptualVR/gustation_virtual_shopping.png" width="704" height="472" alt="A headset user browsing products on virtual shelves">
+    <figcaption>Virtual shopping with the gustation interface.</figcaption>
+  </figure>
+  <figure class="post-figure">
+    <img src="/images/PerceptualVR/gustation_mr_education.png" width="1474" height="462" alt="A mother and children using virtual lollipops alongside a diagram of the five sensory channels">
+    <figcaption>Multisensory education in mixed reality.</figcaption>
+  </figure>
+</div>
 
 ### Sensory modalities and evaluation
 
@@ -50,6 +63,10 @@ The results showed that the average recognition rate increased from 67% to 76% w
 These results suggest that combining taste and smell can help users better recognize food flavors and create a richer virtual eating experience.
 
 ## 2. VirCHEW Reality
+
+<figure class="post-figure">
+  <img src="/images/PerceptualVR/virchew_eating_experience.jpeg" width="4000" height="2250" alt="A participant wearing the VirCHEW device and a VR headset while picking up virtual food">
+</figure>
 
 ### Device and mechanism
 
@@ -64,21 +81,35 @@ The system can simulate three main food texture properties:
 - Cohesiveness: The system first pumps air into the chambers and then seals them. As users close their mouths, the air inside is compressed, gradually increasing the resistance. This simulates the feeling of chewing food such as gummy candy.
 
 - Stickiness: The system creates negative air pressure inside the chambers, making it harder for users to open their mouths. This simulates the feeling of sticky food, such as toffee, sticking to the teeth.
+
+<figure class="post-figure">
+  <img src="/images/PerceptualVR/virchew_texture_mechanisms.png" width="1881" height="836" alt="Force and air pressure diagrams for hardness, cohesiveness, and stickiness">
+  <figcaption>How VirCHEW Reality simulates three food texture properties.</figcaption>
+</figure>
+
 By changing the air pressure and controlling when the force is applied or released, the system can simulate different types and levels of food texture.
 
 
-### Virtual eating experience
+### VR Experience
+Users wear a VR headset together with the VirCHEW Reality device. They can pick up virtual food through hand tracking and bring it to their mouths. As they chew, the device provides force feedback based on the texture of virtual food.
+The authors show three different VR applications:
 
-The authors created a virtual eating environment in Unity using a Meta Quest 3 headset and the VirCHEW Reality device.
+#### Social Eating in VR
 
-Users can see different virtual foods and use hand tracking to pick them up and bring them to their mouths, just as they would when eating real food. The device tracks the user's jaw movements and sends this information to the VR system.
+Users can share a virtual meal with others. While eating different virtual foods, they can feel different food textures through the device. This makes virtual dining feel closer to eating together in real life.
 
-When the system detects that the user is about to chew the virtual food, it provides force feedback based on the food's texture. For example, when users bite a virtual hard candy, they feel resistance as they close their mouths, followed by a sudden release of force. When eating sticky food, they feel resistance as they try to open their mouths.
+#### Healthcare
 
-This experience combines visual and auditory feedback from the VR headset with physical force feedback from VirCHEW Reality, allowing users to feel different food textures while chewing virtual food.
+In this demo, users follow instructions in VR and chew each virtual food for five seconds. The system provides resistance during chewing, showing its potential for chewing rehabilitation training without real food.
 
+#### Food Design
 
-(Insert VirCHEW Reality demo image / video here)
+Users can change the hardness, cohesiveness, and stickiness of virtual food using three sliders. They can then experience different food textures without making real food samples. This could help food designers explore new food textures.
+
+<figure class="post-figure">
+  <img src="/images/PerceptualVR/virchew_applications.jpg" width="6432" height="1200" alt="Three VirCHEW Reality application scenes for social eating, healthcare, and food design">
+  <figcaption>Three VirCHEW Reality applications: social eating, healthcare, and food design.</figcaption>
+</figure>
 
 ### Kinesthesia and evaluation
 
